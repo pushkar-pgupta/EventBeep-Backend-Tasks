@@ -15,5 +15,9 @@ def jobs():
     q = request.args.get("q")
     return jsonify(search(JOBS, city=city, role_contains=q))
 
+@app.get("/")
+def home():
+    return jsonify({"message": "Job feed API. Try /jobs?city=Pune&q=analyst"})
+
 if __name__ == "__main__":
     app.run(debug=True)
